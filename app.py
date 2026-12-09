@@ -233,7 +233,7 @@ with tab1:
         y=["Actual Volume", "3M Rolling Avg"],
         title=f"{selected_med} Monthly Utilization & 3-Month Rolling Average",
     )
-    fig_trend.update_layout(height=380, width="stretch")
+    fig_trend.update_layout(height=380)
     st.plotly_chart(fig_trend, width="stretch")
 
     st.markdown(f"**Next {forecast_horizon} Months Forecast ({selected_med}):**")
@@ -263,7 +263,7 @@ with tab2:
             y=selected_med,
             title=f"Average Utilization by Calendar Month ({selected_med})",
         )
-        fig_season.update_layout(height=380, width="stretch")
+        fig_season.update_layout(height=380)
         st.plotly_chart(fig_season, width="stretch")
     else:
         st.warning("No date column (`Datum`) found for calendar seasonality breakdown.")
@@ -282,7 +282,7 @@ with tab3:
             color_continuous_scale="Blues",
             title="Medicine-to-Medicine Correlation Matrix",
         )
-        fig_corr.update_layout(height=420, width="stretch")
+        fig_corr.update_layout(height=420)
         st.plotly_chart(fig_corr, width="stretch")
         st.dataframe(corr_df, width="stretch")
     else:
@@ -518,7 +518,6 @@ with tab5:
         )
         fig_cover.update_layout(
             height=360,
-            width="stretch",
             xaxis_title="Medicine",
             yaxis_title="Days of Cover",
         )
@@ -540,7 +539,7 @@ with tab5:
             color_continuous_scale="Blues",
             category_orders={"ABC": ["A", "B", "C"], "XYZ": ["X", "Y", "Z"]},
         )
-        fig_matrix.update_layout(height=360, width="stretch")
+        fig_matrix.update_layout(height=360)
         st.plotly_chart(fig_matrix, width="stretch")
 
     st.markdown("#### Prescriptive Inventory & Expiry Risk Table")
